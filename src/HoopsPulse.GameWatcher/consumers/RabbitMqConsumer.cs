@@ -1,0 +1,47 @@
+using System.Text;
+using System.Text.Json;
+using HoopsPulse.Contracts;
+using RabbitMQ.Client;
+using RabbitMQ.Client.Events;
+namespace HoopsPulse.GameWatcher.consumers;
+public class RabbitMqConsumer : BackgroundService
+{
+    private readonly ILogger<RabbitMqConsumer> _logger;
+    private IConnection? _connection;
+    private IChannel? _channel;
+    private const string ExchangeName = "game-events";
+    private const string QueueName = "moment-detector-queue";
+
+    public RabbitMqConsumer(ILogger<RabbitMqConsumer> logger)
+    {
+        _logger = logger;
+    }
+
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        var factory = new ConnectionFactory { HostName = "localhost" };
+        _connection = await factory.CreateConnectionAsync(stoppingToken);
+        _channel = await _connection.CreateChannelAsync(cancellationToken: stoppingToken);
+
+        await _channel.ExchangeDeclareAsync(ExchangeName, ExchangeType.Topic, cancellationToken: stoppingToken);
+        await _channel.QueueDeclareAsync(QueueName, durable: true, exclusive: false, autoDelete: false, cancellationToken: stoppingToken);
+
+        await _channel.QueueBindAsync(QueueName, ExchangeName, routingKey: "#", cancellationToken: stoppingToken);
+
+        var consumer = new AsyncEventingBasicConsumer(_channel);
+        consumer.ReceivedAsync += async (model, ea) =>
+        {
+            var body = ea.Body.ToArray();
+            var json = Encoding.UTF8.GetString(body);
+            var gameEvent = JsonSerializer.Deserialize<GameEvent>(json);
+
+            _logger.LogInformation("Received {EventType} for game {GameId}", gameEvent?.EventType, gameEvent?.GameId);
+
+            await _channel.BasicAckAsync(ea.DeliveryTag, multiple: false, cancellationToken: stoppingToken);
+        };
+
+        await _channel.BasicConsumeAsync(QueueName, autoAck: false, consumer, cancellationToken: stoppingToken);
+
+        await Task.Delay(Timeout.Infinite, stoppingToken);
+    }
+}
