@@ -1,5 +1,5 @@
 ﻿using HoopsPulse.Contracts.enums;
-using HoopsPulse.GameWatcher.EventLogic;
+using HoopsPulse.GameWatcher.events;
 using HoopsPulse.GameWatcher.models;
 
 namespace HoopsPulse.GameWatcher.Tests;

@@ -3,8 +3,8 @@ using System.Text.Json;
 using HoopsPulse.GameWatcher.models;
 using HoopsPulse.GameWatcher.models.responses;
 
-namespace HoopsPulse.GameWatcher.Clients;
-public class BallDontLieClient
+namespace HoopsPulse.GameWatcher.clients;
+public class BallDontLieClient : IBallDontLieClient
 {
     private readonly HttpClient _httpClient;
 

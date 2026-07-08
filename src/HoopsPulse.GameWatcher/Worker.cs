@@ -1,21 +1,21 @@
 using HoopsPulse.Contracts;
 using HoopsPulse.Contracts.enums;
-using HoopsPulse.GameWatcher.Clients;
-using HoopsPulse.GameWatcher.EventLogic;
+using HoopsPulse.GameWatcher.clients;
+using HoopsPulse.GameWatcher.events;
 using HoopsPulse.GameWatcher.models;
-using HoopsPulse.GameWatcher.Publishers;
+using HoopsPulse.GameWatcher.publishers;
 
 namespace HoopsPulse.GameWatcher;
 
 public class Worker : BackgroundService
 {
     private readonly ILogger<Worker> _logger;
-    private readonly BallDontLieClient _ballDontLieClient;
+    private readonly IBallDontLieClient _ballDontLieClient;
     private readonly RabbitMqPublisher _publisher;
     private readonly GameEventDetector _detector = new();
     private readonly Dictionary<int, BallDontLieGame> _lastKnownState = new();
 
-    public Worker(ILogger<Worker> logger, BallDontLieClient ballDontLieClient, RabbitMqPublisher publisher, GameEventDetector detector)
+    public Worker(ILogger<Worker> logger, IBallDontLieClient ballDontLieClient, RabbitMqPublisher publisher, GameEventDetector detector)
     {
         _logger = logger;
         _ballDontLieClient = ballDontLieClient;

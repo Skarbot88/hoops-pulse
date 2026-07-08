@@ -2,7 +2,7 @@ using HoopsPulse.Contracts;
 using HoopsPulse.Contracts.enums;
 using HoopsPulse.GameWatcher.models;
 
-namespace HoopsPulse.GameWatcher.EventLogic;
+namespace HoopsPulse.GameWatcher.events;
 public class GameEventDetector
 {
     public IEnumerable<GameEvent> DetectChanges(BallDontLieGame previous, BallDontLieGame current)
