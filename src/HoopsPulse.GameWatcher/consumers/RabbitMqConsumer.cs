@@ -1,12 +1,14 @@
 using System.Text;
 using System.Text.Json;
 using HoopsPulse.Contracts;
+using HoopsPulse.GameWatcher.events;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 namespace HoopsPulse.GameWatcher.consumers;
 public class RabbitMqConsumer : BackgroundService
 {
     private readonly ILogger<RabbitMqConsumer> _logger;
+    private MomentRuleEngine _momentRuleEngine;
     private IConnection? _connection;
     private IChannel? _channel;
     private const string ExchangeName = "game-events";
@@ -36,6 +38,15 @@ public class RabbitMqConsumer : BackgroundService
             var gameEvent = JsonSerializer.Deserialize<GameEvent>(json);
 
             _logger.LogInformation("Received {EventType} for game {GameId}", gameEvent?.EventType, gameEvent?.GameId);
+
+            if(gameEvent != null)
+            {
+                var moment = _momentRuleEngine.Evaluate(gameEvent);
+                if(moment != null)
+                {
+                    _logger.LogInformation("Detected moment: {MomentType} for game {GameId}", moment.MomentType, moment.GameId);
+                }
+            }
 
             await _channel.BasicAckAsync(ea.DeliveryTag, multiple: false, cancellationToken: stoppingToken);
         };

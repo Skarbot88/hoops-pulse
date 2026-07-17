@@ -15,6 +15,7 @@ builder.Services.AddHostedService<Worker>();
 builder.Services.AddSingleton<IBallDontLieClient, SimulatedBallDontLieClient>();
 
 builder.Services.AddSingleton<GameEventDetector>();
+builder.Services.AddSingleton<MomentRuleEngine>();
 builder.Services.AddSingleton<RabbitMqPublisher>();
 builder.Services.AddHostedService<RabbitMqConsumer>();
 
