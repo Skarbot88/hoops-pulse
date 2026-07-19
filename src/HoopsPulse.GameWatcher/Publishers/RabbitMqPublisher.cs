@@ -9,7 +9,6 @@ public class RabbitMqPublisher: IDisposable
     private readonly IConnection _connection;
     private readonly IChannel _channel; 
     private const string ExchangeName = "game-events";
-    private const string QueueName = "moment-detector-queue";
 
     public RabbitMqPublisher()
     {

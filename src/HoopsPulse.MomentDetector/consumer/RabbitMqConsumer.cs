@@ -1,10 +1,12 @@
-using System.Text;
-using System.Text.Json;
-using HoopsPulse.Contracts;
-using HoopsPulse.GameWatcher.events;
+﻿using HoopsPulse.Contracts;
+using HoopsPulse.MomentDetector.events;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
-namespace HoopsPulse.GameWatcher.consumers;
+using System.Text;
+using System.Text.Json;
+
+
+namespace HoopsPulse.MomentDetector.consumers;
 public class RabbitMqConsumer : BackgroundService
 {
     private readonly ILogger<RabbitMqConsumer> _logger;
@@ -39,10 +41,10 @@ public class RabbitMqConsumer : BackgroundService
 
             _logger.LogInformation("Received {EventType} for game {GameId}", gameEvent?.EventType, gameEvent?.GameId);
 
-            if(gameEvent != null)
+            if (gameEvent != null)
             {
                 var moment = _momentRuleEngine.Evaluate(gameEvent);
-                if(moment != null)
+                if (moment != null)
                 {
                     _logger.LogInformation("Detected moment: {MomentType} for game {GameId}", moment.MomentType, moment.GameId);
                 }

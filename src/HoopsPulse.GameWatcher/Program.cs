@@ -1,6 +1,5 @@
 using HoopsPulse.GameWatcher;
 using HoopsPulse.GameWatcher.clients;
-using HoopsPulse.GameWatcher.consumers;
 using HoopsPulse.GameWatcher.events;
 using HoopsPulse.GameWatcher.publishers;
 
@@ -15,9 +14,8 @@ builder.Services.AddHostedService<Worker>();
 builder.Services.AddSingleton<IBallDontLieClient, SimulatedBallDontLieClient>();
 
 builder.Services.AddSingleton<GameEventDetector>();
-builder.Services.AddSingleton<MomentRuleEngine>();
+
 builder.Services.AddSingleton<RabbitMqPublisher>();
-builder.Services.AddHostedService<RabbitMqConsumer>();
 
 var host = builder.Build();
 host.Run();
