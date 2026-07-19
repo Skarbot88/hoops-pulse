@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HoopsPulse.GameWatcher.Test
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HoopsPulse.MomentDetector", "src\HoopsPulse.MomentDetector\HoopsPulse.MomentDetector.csproj", "{C336367E-12AF-4F27-B010-F67CCFE0792E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HoopsPulse.NotifierService", "src\HoopsPulse.NotifierService\HoopsPulse.NotifierService.csproj", "{AB334846-89C6-46B2-B895-C0CAFCE0AC41}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -73,6 +75,18 @@ Global
 		{C336367E-12AF-4F27-B010-F67CCFE0792E}.Release|x64.Build.0 = Release|Any CPU
 		{C336367E-12AF-4F27-B010-F67CCFE0792E}.Release|x86.ActiveCfg = Release|Any CPU
 		{C336367E-12AF-4F27-B010-F67CCFE0792E}.Release|x86.Build.0 = Release|Any CPU
+		{AB334846-89C6-46B2-B895-C0CAFCE0AC41}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB334846-89C6-46B2-B895-C0CAFCE0AC41}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AB334846-89C6-46B2-B895-C0CAFCE0AC41}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{AB334846-89C6-46B2-B895-C0CAFCE0AC41}.Debug|x64.Build.0 = Debug|Any CPU
+		{AB334846-89C6-46B2-B895-C0CAFCE0AC41}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{AB334846-89C6-46B2-B895-C0CAFCE0AC41}.Debug|x86.Build.0 = Debug|Any CPU
+		{AB334846-89C6-46B2-B895-C0CAFCE0AC41}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AB334846-89C6-46B2-B895-C0CAFCE0AC41}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AB334846-89C6-46B2-B895-C0CAFCE0AC41}.Release|x64.ActiveCfg = Release|Any CPU
+		{AB334846-89C6-46B2-B895-C0CAFCE0AC41}.Release|x64.Build.0 = Release|Any CPU
+		{AB334846-89C6-46B2-B895-C0CAFCE0AC41}.Release|x86.ActiveCfg = Release|Any CPU
+		{AB334846-89C6-46B2-B895-C0CAFCE0AC41}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -82,5 +96,6 @@ Global
 		{69A9A5A2-4A5D-4EB5-AD08-5E20961B94E0} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{5DDBB0F8-0730-4285-AD85-277ADFFC8F81} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{C336367E-12AF-4F27-B010-F67CCFE0792E} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{AB334846-89C6-46B2-B895-C0CAFCE0AC41} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal
