@@ -4,6 +4,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
+	ProjectSection(SolutionItems) = preProject
+		run-all.ps1 = run-all.ps1
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HoopsPulse.Contracts", "src\HoopsPulse.Contracts\HoopsPulse.Contracts.csproj", "{6B0C518C-F796-4872-B575-1C950DB21034}"
 EndProject
@@ -97,5 +100,8 @@ Global
 		{5DDBB0F8-0730-4285-AD85-277ADFFC8F81} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{C336367E-12AF-4F27-B010-F67CCFE0792E} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{AB334846-89C6-46B2-B895-C0CAFCE0AC41} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FD3A05FF-F096-4B08-9CE5-7A597660504E}
 	EndGlobalSection
 EndGlobal
